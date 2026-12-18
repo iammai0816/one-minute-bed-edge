@@ -8,10 +8,15 @@ ENTRY = (
 )
 
 
-def main() -> None:
+def validate(entry: str) -> None:
     # Gate: UTF-8 text of 1-180 characters; task: under 25 words.
-    assert 1 <= len(ENTRY) <= 180
-    assert len(ENTRY.split()) < 25
+    assert 1 <= len(entry) <= 180
+    assert len(entry.split()) < 25
+    assert entry.strip() == entry
+
+
+def main() -> None:
+    validate(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(ENTRY)
